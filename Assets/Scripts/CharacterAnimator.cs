@@ -64,7 +64,7 @@ public class CharacterAnimator : MonoBehaviour
     void OnAnimatorIK(int layerIndex)
     {
         // Head IK
-        anim.SetLookAtPosition(headTarget.position);
+        anim.SetLookAtPosition(lookat);
         anim.SetLookAtWeight(1, 0.5f, 1);
 
         // Right hand IK

@@ -19,7 +19,7 @@ public class CharacterMover : MonoBehaviour
     GroundDetector gd;
     public float airSpeedFollowup = 1f;
     float airSpeedFollowupCurrent;
-    InputSystem_Actions input;
+    public InputSystem_Actions input;
     public Vector3 velocity { get; private set; }
     public float velocityAngular { get; private set; }
     public Vector3 velocityAxis { get; private set; }
