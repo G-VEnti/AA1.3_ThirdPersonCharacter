@@ -4,6 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class Projectile : MonoBehaviour
 {
+    public GameObject bulletHole;
     public float disappearTime = 5f;
     public Vector3 forceMin = new Vector3(-1, -1, 50);
     public Vector3 forceMax = new Vector3(1, 1, 100);
@@ -45,6 +46,14 @@ public class Projectile : MonoBehaviour
         {
             hit.rigidbody.AddForceAtPosition(rb.linearVelocity * rb.mass * collisionForceMultiplier, this.transform.position);
         }
+
+        SpawnBulletDecal(hit);
+
         Destroy(gameObject);
+    }
+
+    void SpawnBulletDecal(RaycastHit hit)
+    {
+        Instantiate(bulletHole, hit.point, Quaternion.LookRotation(hit.normal));
     }
 }
