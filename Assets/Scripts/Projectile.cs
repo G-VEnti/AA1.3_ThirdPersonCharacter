@@ -54,6 +54,8 @@ public class Projectile : MonoBehaviour
 
     void SpawnBulletDecal(RaycastHit hit)
     {
-        Instantiate(bulletHole, hit.point, Quaternion.LookRotation(hit.normal));
+        GameObject hole = Instantiate(bulletHole, hit.point, Quaternion.LookRotation(hit.normal));
+
+        hole.transform.SetParent(hit.transform);
     }
 }
